@@ -1,0 +1,12 @@
+services:
+  postgres:
+    image: postgres:16
+    container_name: gridpower-postgres
+    environment:
+      POSTGRES_USER: gridpower
+      POSTGRES_PASSWORD: gridpower
+      POSTGRES_DB: gridpower
+    ports:
+      - "55434:5432"
+    volumes:
+      - ./db/init.sql:/docker-entrypoint-initdb.d/init.sql
